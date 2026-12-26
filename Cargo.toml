@@ -1,6 +1,6 @@
 [package]
 name = "brightness"
-version = "0.7.1"
+version = "0.7.2"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/matz0r/bibi-brightness"
@@ -58,3 +58,9 @@ lto = true
 codegen-units = 1
 strip = true
 panic = "abort"
+
+# Keep local build/test artifacts small. Tests inherit the dev profile.
+# For debugger sessions: CARGO_PROFILE_DEV_DEBUG=2 cargo build
+[profile.dev]
+debug = 0
+incremental = false
